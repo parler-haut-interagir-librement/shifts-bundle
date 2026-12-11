@@ -42,7 +42,7 @@
         "ext-intl": "*",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
-        "phil/privacy-bundle": "^0.4@dev",
+        "phil/privacy-bundle": "^0.5@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/browser-kit": "^8.2",
         "symfony/clock": "^8.2",
@@ -59,7 +59,7 @@
         "symfony/translation": "^8.2",
         "symfony/twig-bridge": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-twig-component": "^3.8"
+        "symfony/ux-twig-component": "^3.9"
     },
     "suggest": {
         "ext-intl": "For the labels that follow a count, ICU messages that the translator formats with it",
