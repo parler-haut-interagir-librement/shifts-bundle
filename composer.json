@@ -24,7 +24,7 @@
         "php": ">=8.5",
         "ext-mbstring": "*",
         "doctrine/dbal": "^4.6",
-        "phil/shifts": "^0.2@dev",
+        "phil/shifts": "^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
         "psr/log": "^3.0",
@@ -59,7 +59,10 @@
         "symfony/translation": "^8.2",
         "symfony/twig-bridge": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-twig-component": "^3.9"
+        "symfony/ux-twig-component": "^3.9.1"
+    },
+    "conflict": {
+        "symfony/form": "<8.2.2"
     },
     "suggest": {
         "ext-intl": "For the labels that follow a count, ICU messages that the translator formats with it",
@@ -85,7 +88,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

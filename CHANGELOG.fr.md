@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=deb84e049a4794b0f6765e85cf24ec45d29d92c7f19ee988c05a944cebcae00e -->
+<!-- phil-dev source-sha256=92a3cef8e58c59778eec324ba374f8d0908a6d5d6637ab34a7d38e3a0c8f75eb -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/shifts-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- Attestations et vérifications des antécédents par rôle, sur les `Requirements` de phil/shifts :
+  `attestations.required`, `attestations.roles_with_minors`, `attestations.check_months` et
+  `attestations.notice_days` ; un bénévole à qui elles manquent est refusé avec `shift.attestation_required` ou
+  `shift.background_check_required` par chaque chemin vers un quart, affectation par un coordonnateur et tableau
+  d'échange compris, et laissé de côté à l'attribution. `Application\Attestations` les consigne — d'une vérification,
+  seuls sa date et son résultat —, et `phil:shifts:attestations`, lancée chaque jour, répartit une fois un
+  `ExpiryNotice` pour ce qui expire bientôt, puis purge ce qui a expiré. Les tables `phil_shifts_attestations` et
+  `phil_shifts_background_checks`, dans l'export et l'effacement de phil/privacy-bundle.
+
+### Modifié
+
+- Accepte `phil/shifts` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.2.
+
+### Sécurité
+
+- Refuse `symfony/form` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
+  l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et `CVE-2026-149616`.
 
 ## 0.1.3-alpha - 2026-12-16
 

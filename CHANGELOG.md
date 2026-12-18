@@ -6,6 +6,28 @@ All notable changes to `phil/shifts-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+### Added
+
+- Attestations and background checks by role, on phil/shifts' `Requirements`: `attestations.required`,
+  `attestations.roles_with_minors`, `attestations.check_months` and `attestations.notice_days`; a volunteer who lacks
+  them is refused with `shift.attestation_required` or `shift.background_check_required` on every path into a shift, a
+  coordinator's assignment and the swap board included, and left out of the allocation. `Application\Attestations`
+  records them — of a check, only its date and its result —, and `phil:shifts:attestations`, run daily, dispatches an
+  `ExpiryNotice` once for what expires soon, then purges what expired. The tables `phil_shifts_attestations` and
+  `phil_shifts_background_checks`, in the export and erasure of phil/privacy-bundle.
+
+### Changed
+
+- Accepts `phil/shifts` 0.3, the minor version its main branch opens, as well as 0.2.
+
+### Security
+
+- Refuses `symfony/form` before 8.2.2 when installed: the package runs it when the application has it, and the security
+  releases of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer accepted. The
+  advisories fixed: `symfony/form` `CVE-2026-151734` and `CVE-2026-149616`.
+
 ## 0.1.3-alpha - 2026-12-16
 
 ### Changed
