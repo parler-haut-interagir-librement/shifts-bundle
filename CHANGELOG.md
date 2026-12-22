@@ -6,6 +6,32 @@ All notable changes to `phil/shifts-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-22
+
+### Added
+
+- Punches and hours, on phil/shifts' `Hours`: `Application\Hours` records the times a volunteer who held a place
+  clocked in and out, in `time_zone`, after midnight on a night shift and across the hour repeated when the clocks fall
+  back, with the coordinator who recorded them; `report()` gives a volunteer's report of hours by the day each shift
+  started; `phil:shifts:completions` dispatches a `ShiftCompleted` once for each volunteer who held a place on a shift
+  ended over the last 30 days, which Tilttek rewards. The tables `phil_shifts_punches`, in the export and erasure of
+  phil/privacy-bundle, and `phil_shifts_completions`; removing a shift deletes its punches.
+
+### Changed
+
+- Requires `phil/shifts` 0.4, the minor version released with it, and no earlier one.
+- The swap board reads the rosters of its offers in one query, and the page of a roster the absences of its volunteers
+  in one: each made one per line. The ports `RosterRepository` and `AbsenceRepository` gain `several()` and
+  `countsSince()`.
+- A test holds the lists of the shifts, the swap board and the page of a roster to their number of queries, so that no
+  query is added for each row. The development requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.2.0-alpha - 2026-12-18
 
 ### Added

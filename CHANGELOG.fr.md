@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=92a3cef8e58c59778eec324ba374f8d0908a6d5d6637ab34a7d38e3a0c8f75eb -->
+<!-- phil-dev source-sha256=8636587cdf738e8cae7ad27b820a06c9ab4843102985294d4f69b875532ae34c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/shifts-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-22
+
+### Ajouté
+
+- Pointages et heures, sur les `Hours` de phil/shifts : `Application\Hours` consigne les heures où un bénévole qui
+  tenait une place a pointé à l'arrivée et au départ, dans `time_zone`, après minuit sur un quart de nuit et pendant
+  l'heure répétée au recul de l'heure, avec le coordonnateur qui les a consignées ; `report()` donne le relevé d'heures
+  d'un bénévole par jour où chaque quart a commencé ; `phil:shifts:completions` diffuse un `ShiftCompleted` une fois
+  pour chaque bénévole qui tenait une place sur un quart terminé au cours des 30 derniers jours, que Tilttek récompense.
+  Les tables `phil_shifts_punches`, dans l'export et l'effacement de phil/privacy-bundle, et `phil_shifts_completions` ;
+  retirer un quart supprime ses pointages.
+
+### Modifié
+
+- Exige `phil/shifts` 0.4, la version mineure qui sort avec lui, et aucune plus ancienne.
+- Le tableau d'échange lit en une requête les listes des quarts de ses offres, et la page de la liste d'un quart les
+  absences de ses bénévoles en une autre : chacun en faisait une par ligne. Les ports `RosterRepository` et
+  `AbsenceRepository` gagnent `several()` et `countsSince()`.
+- Un test tient les listes des quarts, le tableau d'échange et la page de la liste d'un quart à leur nombre de
+  requêtes, afin qu'aucune requête ne s'ajoute pour chaque ligne. Les dépendances de développement prennent
+  `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.2.0-alpha - 2026-12-18
 

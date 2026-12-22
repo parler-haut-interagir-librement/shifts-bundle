@@ -24,7 +24,7 @@
         "php": ">=8.5",
         "ext-mbstring": "*",
         "doctrine/dbal": "^4.6",
-        "phil/shifts": "^0.2@dev || ^0.3@dev",
+        "phil/shifts": "^0.4@dev",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
         "psr/log": "^3.0",
@@ -36,12 +36,13 @@
         "symfony/security-core": "^8.2.2",
         "symfony/security-csrf": "^8.2",
         "symfony/uid": "^8.2",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "ext-intl": "*",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
+        "phil/dev-tools": "^0.9@alpha",
         "phil/privacy-bundle": "^0.6@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/browser-kit": "^8.2.2",
@@ -88,7 +89,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }

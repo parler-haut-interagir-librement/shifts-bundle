@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Phil\ShiftsBundle\Infrastructure\Doctrine;
 
 use DateTimeImmutable;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\ParameterType;
@@ -89,10 +90,18 @@ final readonly class DbalRosterRepository implements RosterRepository
     }
 
     #[Override]
+    public function several(array $shiftIds): array
+    {
+        return $this->rosters('SELECT definition, places FROM '.ShiftsTables::SHIFTS.' WHERE shift_id IN (?)', [$shiftIds], [ArrayParameterType::STRING]);
+    }
+
+    #[Override]
     public function remove(string $shiftId): void
     {
         $this->connection->transactional(function () use ($shiftId): void {
             $this->connection->delete(ShiftsTables::SWAPS, ['shift_id' => $shiftId]);
+            $this->connection->delete(ShiftsTables::PUNCHES, ['shift_id' => $shiftId]);
+            $this->connection->delete(ShiftsTables::COMPLETIONS, ['shift_id' => $shiftId]);
             $this->connection->delete(ShiftsTables::PLACES, ['shift_id' => $shiftId]);
             $this->connection->delete(ShiftsTables::SHIFTS, ['shift_id' => $shiftId]);
         });
@@ -179,8 +188,8 @@ final readonly class DbalRosterRepository implements RosterRepository
     }
 
     /**
-     * @param list<mixed>                $parameters
-     * @param list<ParameterType|string> $types
+     * @param list<mixed>                                   $parameters
+     * @param list<ArrayParameterType|ParameterType|string> $types
      *
      * @return list<Roster>
      */
